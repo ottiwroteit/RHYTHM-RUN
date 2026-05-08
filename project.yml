@@ -1,0 +1,70 @@
+name: RHYTHM
+options:
+  bundleIdPrefix: com.otti
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+targets:
+  RHYTHM:
+    type: application
+    platform: iOS
+    sources:
+      - path: RHYTHMApp/Sources
+    info:
+      path: RHYTHMApp/Info.plist
+      properties:
+        CFBundleDisplayName: RHYTHM
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.otti.rhythm
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_TESTABILITY: YES
+  RHYTHMWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: RHYTHMWatch/Sources
+    info:
+      path: RHYTHMWatch/Info.plist
+      properties:
+        CFBundleDisplayName: RHYTHM
+        WKApplication: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.otti.rhythm.watch
+        CODE_SIGN_STYLE: Automatic
+  RHYTHMTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RHYTHMTests
+    info:
+      path: RHYTHMTests/Info.plist
+      properties: {}
+    dependencies:
+      - target: RHYTHM
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.otti.rhythm.tests
+schemes:
+  RHYTHM:
+    build:
+      targets:
+        RHYTHM: all
+        RHYTHMTests: [test]
+    test:
+      targets:
+        - RHYTHMTests
+  RHYTHMWatch:
+    build:
+      targets:
+        RHYTHMWatch: all

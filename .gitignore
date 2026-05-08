@@ -1,0 +1,7 @@
+.DS_Store
+.codex/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.mp4
+*.MP4
